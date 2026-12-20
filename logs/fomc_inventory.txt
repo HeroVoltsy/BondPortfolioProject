@@ -1,0 +1,14 @@
+================================================================================
+POLARIS 2.0 — FOMC STATEMENT INVENTORY
+================================================================================
+Statements: 159
+Output: /home/voltsy/Projects/BondYELProject/data/processed/fomc_statement_inventory.csv
+First statement: 1994-02-04
+Last statement:  2016-09-21
+
+First five statements:
+1994-02-04 words=99 19940204.txt
+1994-03-22 words=39 19940322.txt
+1994-05-17 words=164 19940517.txt
+1994-08-16 words=181 19940816.txt
+1994-11-15 words=142 19941115.txt

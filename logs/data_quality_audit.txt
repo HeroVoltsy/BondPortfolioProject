@@ -1,0 +1,148 @@
+==========================================================================================
+POLARIS 2.0 — RAW DATA QUALITY AUDIT
+==========================================================================================
+
+SERIES: CPIAUCSL
+Observations: 394
+First date:   1994-01-01
+Last date:    2026-11-01
+Duplicates:   0
+Missing values: 0
+
+SERIES: DFEDTARU
+Observations: 6,578
+First date:   2008-12-16
+Last date:    2026-12-19
+Duplicates:   0
+Missing values: 0
+
+SERIES: DFF
+Observations: 12,039
+First date:   1994-01-01
+Last date:    2026-12-17
+Duplicates:   0
+Missing values: 0
+
+SERIES: DGS10
+Observations: 8,245
+First date:   1994-01-03
+Last date:    2026-12-17
+Duplicates:   0
+Missing values: 0
+
+SERIES: DGS2
+Observations: 8,245
+First date:   1994-01-03
+Last date:    2026-12-17
+Duplicates:   0
+Missing values: 0
+
+SERIES: DGS30
+Observations: 8,245
+First date:   1994-01-03
+Last date:    2026-12-17
+Duplicates:   0
+Missing values: 0
+
+SERIES: DGS5
+Observations: 8,245
+First date:   1994-01-03
+Last date:    2026-12-17
+Duplicates:   0
+Missing values: 0
+
+SERIES: GDPC1
+Observations: 131
+First date:   1994-01-01
+Last date:    2026-07-01
+Duplicates:   0
+Missing values: 0
+
+SERIES: T10Y2Y
+Observations: 8,246
+First date:   1994-01-03
+Last date:    2026-12-18
+Duplicates:   0
+Missing values: 0
+
+SERIES: UNRATE
+Observations: 394
+First date:   1994-01-01
+Last date:    2026-11-01
+Duplicates:   0
+Missing values: 0
+
+SERIES: VIXCLS
+Observations: 8,329
+First date:   1994-01-03
+Last date:    2026-12-17
+Duplicates:   0
+Missing values: 0
+
+==========================================================================================
+TREASURY DATE ALIGNMENT
+==========================================================================================
+Common dates: 8,245
+Union dates:  8,245
+Dates not shared by all maturities: 0
+DGS2: 0 dates outside intersection
+DGS5: 0 dates outside intersection
+DGS10: 0 dates outside intersection
+DGS30: 0 dates outside intersection
+
+==========================================================================================
+T10Y2Y DATE ALIGNMENT
+==========================================================================================
+Spread observations: 8,246
+DGS2/DGS10 common dates: 8,245
+Spread-only dates: ['2026-12-18']
+Dates missing from spread: 0
+
+==========================================================================================
+FRED SERIES METADATA
+==========================================================================================
+CPIAUCSL     frequency=unknown         units=lin                       first=1994-01-01 last=2026-11-01
+DFEDTARU     frequency=unknown         units=lin                       first=2008-12-16 last=2026-12-19
+DFF          frequency=unknown         units=lin                       first=1994-01-01 last=2026-12-17
+DGS10        frequency=unknown         units=lin                       first=1994-01-03 last=2026-12-17
+DGS2         frequency=unknown         units=lin                       first=1994-01-03 last=2026-12-17
+DGS30        frequency=unknown         units=lin                       first=1994-01-03 last=2026-12-17
+DGS5         frequency=unknown         units=lin                       first=1994-01-03 last=2026-12-17
+GDPC1        frequency=unknown         units=lin                       first=1994-01-01 last=2026-07-01
+T10Y2Y       frequency=unknown         units=lin                       first=1994-01-03 last=2026-12-18
+UNRATE       frequency=unknown         units=lin                       first=1994-01-01 last=2026-11-01
+VIXCLS       frequency=unknown         units=lin                       first=1994-01-03 last=2026-12-17
+
+==========================================================================================
+FOMC REPOSITORY INVENTORY
+==========================================================================================
+Total files: 170
+.txt            168
+.md             1
+.xt             1
+
+Sample files:
+README.md
+implementation_note.txt
+implementation_notes/20151216.txt
+implementation_notes/20160127.txt
+implementation_notes/20160316.txt
+implementation_notes/20160427.txt
+implementation_notes/20160615.txt
+implementation_notes/20160727.txt
+implementation_notes/20160921.txt
+statement.txt
+statements/19940204.txt
+statements/19940322.txt
+statements/19940517.txt
+statements/19940816.txt
+statements/19941115.txt
+statements/19950201.txt
+statements/19950706.txt
+statements/19951219.txt
+statements/19960131.txt
+statements/19970325.txt
+
+==========================================================================================
+AUDIT COMPLETE
+==========================================================================================

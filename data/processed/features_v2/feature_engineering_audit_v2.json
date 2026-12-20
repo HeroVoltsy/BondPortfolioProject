@@ -1,0 +1,22 @@
+{
+  "registry_records": 319,
+  "canonical_documents_with_v1_features": 319,
+  "canonical_statement_documents": 313,
+  "confirmed_statement_documents": 19,
+  "pending_statement_documents": 294,
+  "auxiliary_documents": 5,
+  "administrative_documents": 1,
+  "unresolved_documents": 0,
+  "unique_statement_dates": 245,
+  "statement_documents_without_publication_date": 0,
+  "event_rows": 281,
+  "event_rows_with_same_day_statement": 245,
+  "yield_rows": 8245,
+  "yield_dates_with_same_day_statement": 243,
+  "daily_rows_with_missing_statement_features": 8002,
+  "date_join_method": "Exact calendar-date match; no forward fill.",
+  "lexical_feature_source": "Existing V1 document_features.csv",
+  "lexical_feature_status": "Exploratory; not context-validated.",
+  "primary_role": "FOMC_STATEMENT",
+  "strict_subset": "review_decision == CONFIRMED"
+}

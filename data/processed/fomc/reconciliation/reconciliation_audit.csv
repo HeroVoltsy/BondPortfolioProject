@@ -1,0 +1,15 @@
+metric,value
+official_archive_index_rows,241
+official_archive_unique_dates,240
+canonical_document_records,241
+github_document_records,159
+all_document_source_records,401
+unique_text_document_ids,401
+USMPD_event_rows,281
+USMPD_unique_event_dates,281
+github_filename_dates_missing_from_archive,9
+USMPD_event_dates_missing_from_archive,44
+linkage_rows,436
+unmatched_event_rows,35
+unmatched_document_rows,3
+USMPD_unscheduled_event_rows,18

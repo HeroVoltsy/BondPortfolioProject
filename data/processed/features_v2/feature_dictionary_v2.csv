@@ -1,0 +1,13 @@
+feature,definition,limitation
+hawkish_count,Count of V1 dictionary matches classified as hawkish.,Exploratory lexical proxy; not context-validated.
+dovish_count,Count of V1 dictionary matches classified as dovish.,Exploratory lexical proxy; not context-validated.
+stance_net_count,Hawkish count minus dovish count.,Not a validated measure of monetary-policy stance.
+inflation_count,Count of inflation-related dictionary matches.,Topic indicator; does not establish policy direction.
+growth_count,Count of growth-related dictionary matches.,Topic indicator; does not establish policy direction.
+labor_count,Count of labor-market dictionary matches.,Topic indicator; does not establish policy direction.
+forward_guidance_count,Count of forward-guidance dictionary matches.,Exploratory lexical proxy.
+uncertainty_count,Count of uncertainty-related dictionary matches.,Exploratory lexical proxy; context and negation are not resolved.
+liquidity_count,Count of liquidity-related dictionary matches.,Topic indicator; not a document-role classifier.
+*_per_1000_words,"Aggregate feature count divided by aggregate token count, multiplied by 1,000.",Computed after aggregation; avoids averaging document-level rates.
+n_confirmed_role,Number of manually confirmed role records on the date.,Distinguishes reviewed records from provisional classifications.
+n_pending_role,Number of provisionally classified records on the date.,Must not be interpreted as manually verified.

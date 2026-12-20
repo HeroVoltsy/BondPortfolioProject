@@ -1,0 +1,62 @@
+================================================
+POLARIS 2.0 DATA INGESTION
+Start: 1994-01-01
+End:   2026-12-19
+================================================
+
+Downloading DGS2 — 2-Year Treasury Constant Maturity Rate
+Saved: /home/voltsy/Projects/BondYELProject/data/raw/fred/csv/DGS2.csv
+Observations: 8245
+
+Downloading DGS5 — 5-Year Treasury Constant Maturity Rate
+Saved: /home/voltsy/Projects/BondYELProject/data/raw/fred/csv/DGS5.csv
+Observations: 8245
+
+Downloading DGS10 — 10-Year Treasury Constant Maturity Rate
+Saved: /home/voltsy/Projects/BondYELProject/data/raw/fred/csv/DGS10.csv
+Observations: 8245
+
+Downloading DGS30 — 30-Year Treasury Constant Maturity Rate
+Saved: /home/voltsy/Projects/BondYELProject/data/raw/fred/csv/DGS30.csv
+Observations: 8245
+
+Downloading DFF — Effective Federal Funds Rate
+Saved: /home/voltsy/Projects/BondYELProject/data/raw/fred/csv/DFF.csv
+Observations: 12039
+
+Downloading DFEDTARU — Federal Funds Target Range Upper Limit
+Saved: /home/voltsy/Projects/BondYELProject/data/raw/fred/csv/DFEDTARU.csv
+Observations: 6578
+
+Downloading T10Y2Y — 10-Year Minus 2-Year Treasury Spread
+Saved: /home/voltsy/Projects/BondYELProject/data/raw/fred/csv/T10Y2Y.csv
+Observations: 8246
+
+Downloading CPIAUCSL — Consumer Price Index
+Saved: /home/voltsy/Projects/BondYELProject/data/raw/fred/csv/CPIAUCSL.csv
+Observations: 394
+
+Downloading UNRATE — Civilian Unemployment Rate
+Saved: /home/voltsy/Projects/BondYELProject/data/raw/fred/csv/UNRATE.csv
+Observations: 394
+
+Downloading GDPC1 — Real Gross Domestic Product
+Saved: /home/voltsy/Projects/BondYELProject/data/raw/fred/csv/GDPC1.csv
+Observations: 131
+
+Downloading VIXCLS — CBOE Volatility Index
+Saved: /home/voltsy/Projects/BondYELProject/data/raw/fred/csv/VIXCLS.csv
+Observations: 8329
+
+Combined FRED dataset: /home/voltsy/Projects/BondYELProject/data/raw/fred/polaris_fred_long.csv
+
+Downloading FOMC statement corpus...
+Cloning into '/home/voltsy/Projects/BondYELProject/data/raw/fomc/statements'...
+FOMC repository commit:
+5b4df02e8952ec612313e0d02907483dd1827300
+
+================================================
+INGESTION COMPLETE
+Manifest: data/raw/DATA_MANIFEST.txt
+Log:      /home/voltsy/Projects/BondYELProject/logs/ingestion_20261220_225048.log
+================================================

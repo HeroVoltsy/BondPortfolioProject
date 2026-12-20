@@ -1,0 +1,9 @@
+metric,value
+identity_source_records,400
+recovered_source_records,400
+unique_content_groups,334
+cross_source_duplicate_groups,66
+official_source_records,241
+github_source_records,159
+short_unique_documents_under_150_words,27
+pending_manual_review,334

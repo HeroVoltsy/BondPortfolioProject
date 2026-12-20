@@ -1,0 +1,20 @@
+================================================================================
+POLARIS 2.0 — TREASURY YIELD CURVE
+================================================================================
+Rows: 8,245
+First date: 1994-01-03
+Last date:  2026-12-17
+Output: /home/voltsy/Projects/BondYELProject/data/processed/treasury_yield_curve_daily.csv
+
+Spread cross-validation:
+Matched observations: 8,245
+Mean absolute difference: 0.00000121
+Maximum absolute difference: 0.01000000
+Exact matches: 2,694
+
+Latest observations:
+2026-12-11 2Y=4.740 5Y=4.730 10Y=4.880 30Y=5.260 Slope=0.140 Curvature=-0.160
+2026-12-14 2Y=4.720 5Y=4.700 10Y=4.860 30Y=5.240 Slope=0.140 Curvature=-0.180
+2026-12-15 2Y=4.670 5Y=4.660 10Y=4.840 30Y=5.240 Slope=0.170 Curvature=-0.190
+2026-12-16 2Y=4.710 5Y=4.730 10Y=4.900 30Y=5.300 Slope=0.190 Curvature=-0.150
+2026-12-17 2Y=4.810 5Y=4.820 10Y=4.990 30Y=5.380 Slope=0.180 Curvature=-0.160

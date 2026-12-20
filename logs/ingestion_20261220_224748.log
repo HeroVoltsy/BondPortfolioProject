@@ -1,0 +1,8 @@
+================================================
+POLARIS 2.0 DATA INGESTION
+Start: 1994-01-01
+End:   2026-12-19
+================================================
+
+Downloading DGS2 — 2-Year Treasury Constant Maturity Rate
+./download_data.sh: line 65: FRED_API_KEY: unbound variable
