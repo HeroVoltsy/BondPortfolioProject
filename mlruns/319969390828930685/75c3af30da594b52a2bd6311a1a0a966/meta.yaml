@@ -1,0 +1,14 @@
+artifact_uri: file:///home/voltsy/Projects/BondYELProject/mlruns/319969390828930685/75c3af30da594b52a2bd6311a1a0a966/artifacts
+end_time: 1798110301693
+entry_point_name: ''
+experiment_id: '319969390828930685'
+lifecycle_stage: active
+run_id: 75c3af30da594b52a2bd6311a1a0a966
+run_name: DGS5_market_macro_XGBoost
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798110291232
+status: 3
+tags: []
+user_id: voltsy

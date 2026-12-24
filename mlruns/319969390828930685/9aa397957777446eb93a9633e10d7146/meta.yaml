@@ -1,0 +1,14 @@
+artifact_uri: file:///home/voltsy/Projects/BondYELProject/mlruns/319969390828930685/9aa397957777446eb93a9633e10d7146/artifacts
+end_time: 1798111003049
+entry_point_name: ''
+experiment_id: '319969390828930685'
+lifecycle_stage: active
+run_id: 9aa397957777446eb93a9633e10d7146
+run_name: DGS10_full_hybrid_tfidf_LightGBM
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798110985195
+status: 3
+tags: []
+user_id: voltsy

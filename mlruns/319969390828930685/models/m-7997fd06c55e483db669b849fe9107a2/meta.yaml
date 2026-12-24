@@ -1,0 +1,10 @@
+artifact_location: file:///home/voltsy/Projects/BondYELProject/mlruns/319969390828930685/models/m-7997fd06c55e483db669b849fe9107a2/artifacts
+creation_timestamp: 1798110698388
+experiment_id: '319969390828930685'
+last_updated_timestamp: 1798110706226
+model_id: m-7997fd06c55e483db669b849fe9107a2
+model_type: null
+name: model
+source_run_id: 349e5e52d9fe46c7af6cde5e49b7038e
+status: 2
+status_message: null

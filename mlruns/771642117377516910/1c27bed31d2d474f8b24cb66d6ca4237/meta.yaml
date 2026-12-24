@@ -1,0 +1,14 @@
+artifact_uri: file:///home/voltsy/Projects/BondYELProject/mlruns/771642117377516910/1c27bed31d2d474f8b24cb66d6ca4237/artifacts
+end_time: 1798108146879
+entry_point_name: ''
+experiment_id: '771642117377516910'
+lifecycle_stage: active
+run_id: 1c27bed31d2d474f8b24cb66d6ca4237
+run_name: POLARIS_Feature_Family_Ablation
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798107259294
+status: 3
+tags: []
+user_id: voltsy

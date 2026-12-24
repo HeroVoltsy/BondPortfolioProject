@@ -1,0 +1,14 @@
+artifact_uri: file:///home/voltsy/Projects/BondYELProject/mlruns/319969390828930685/b6efbb96f6f54d73b34fac82c4927c8d/artifacts
+end_time: 1798110468629
+entry_point_name: ''
+experiment_id: '319969390828930685'
+lifecycle_stage: active
+run_id: b6efbb96f6f54d73b34fac82c4927c8d
+run_name: DGS5_market_macro_tfidf_LightGBM
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798110451468
+status: 3
+tags: []
+user_id: voltsy

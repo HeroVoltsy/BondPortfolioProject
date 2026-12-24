@@ -1,0 +1,14 @@
+artifact_uri: file:///home/voltsy/Projects/BondYELProject/mlruns/771642117377516910/05e7b750dbb147a5be04e8034a945b66/artifacts
+end_time: 1798107995368
+entry_point_name: ''
+experiment_id: '771642117377516910'
+lifecycle_stage: active
+run_id: 05e7b750dbb147a5be04e8034a945b66
+run_name: DGS30_market_only_XGBoost
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798107984476
+status: 3
+tags: []
+user_id: voltsy

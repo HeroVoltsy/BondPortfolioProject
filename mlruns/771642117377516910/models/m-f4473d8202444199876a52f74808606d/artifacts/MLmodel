@@ -1,0 +1,22 @@
+artifact_path: file:///home/voltsy/Projects/BondYELProject/mlruns/771642117377516910/models/m-f4473d8202444199876a52f74808606d/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.3
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.6.1
+mlflow_version: 3.6.0
+model_id: m-f4473d8202444199876a52f74808606d
+model_size_bytes: 222050
+model_uuid: m-f4473d8202444199876a52f74808606d
+prompts: null
+run_id: 28a9ee74050041b4a0a3093e8c033cb1
+utc_time_created: '2026-12-24 10:17:21.526186'

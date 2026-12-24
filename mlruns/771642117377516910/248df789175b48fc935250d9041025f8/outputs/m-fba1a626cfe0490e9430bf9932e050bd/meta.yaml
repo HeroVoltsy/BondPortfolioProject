@@ -1,0 +1,6 @@
+destination_id: m-fba1a626cfe0490e9430bf9932e050bd
+destination_type: MODEL_OUTPUT
+source_id: m-fba1a626cfe0490e9430bf9932e050bd
+source_type: RUN_OUTPUT
+step: 0
+tags: {}

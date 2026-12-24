@@ -1,0 +1,14 @@
+artifact_uri: file:///home/voltsy/Projects/BondYELProject/mlruns/319969390828930685/ec5bf5085f2f45c3ae90ce5175c1548b/artifacts
+end_time: 1798111343290
+entry_point_name: ''
+experiment_id: '319969390828930685'
+lifecycle_stage: active
+run_id: ec5bf5085f2f45c3ae90ce5175c1548b
+run_name: POLARIS_TFIDF_Feature_Family_Ablation
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798109897266
+status: 3
+tags: []
+user_id: voltsy

@@ -1,0 +1,14 @@
+artifact_uri: file:///home/voltsy/Projects/BondYELProject/mlruns/771642117377516910/7f10ac43314b48d1995c5adc33a460ad/artifacts
+end_time: 1798108169364
+entry_point_name: ''
+experiment_id: '771642117377516910'
+lifecycle_stage: active
+run_id: 7f10ac43314b48d1995c5adc33a460ad
+run_name: POLARIS_Financial_Performance
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798108167415
+status: 3
+tags: []
+user_id: voltsy

@@ -1,0 +1,14 @@
+artifact_uri: file:///home/voltsy/Projects/BondYELProject/mlruns/319969390828930685/24afe649db124c84b7c1c30b19ff2676/artifacts
+end_time: 1798111179075
+entry_point_name: ''
+experiment_id: '319969390828930685'
+lifecycle_stage: active
+run_id: 24afe649db124c84b7c1c30b19ff2676
+run_name: DGS30_reduced_nlp_XGBoost
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798111168972
+status: 3
+tags: []
+user_id: voltsy

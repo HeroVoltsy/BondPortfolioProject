@@ -1,0 +1,14 @@
+artifact_uri: file:///home/voltsy/Projects/BondYELProject/mlruns/319969390828930685/d552e29e49bd49f68597bf6a21aa398b/artifacts
+end_time: 1798111184299
+entry_point_name: ''
+experiment_id: '319969390828930685'
+lifecycle_stage: active
+run_id: d552e29e49bd49f68597bf6a21aa398b
+run_name: DGS30_reduced_nlp_CatBoost
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798111179080
+status: 3
+tags: []
+user_id: voltsy

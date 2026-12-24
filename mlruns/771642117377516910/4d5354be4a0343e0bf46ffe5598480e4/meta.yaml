@@ -1,0 +1,14 @@
+artifact_uri: file:///home/voltsy/Projects/BondYELProject/mlruns/771642117377516910/4d5354be4a0343e0bf46ffe5598480e4/artifacts
+end_time: 1798107701833
+entry_point_name: ''
+experiment_id: '771642117377516910'
+lifecycle_stage: active
+run_id: 4d5354be4a0343e0bf46ffe5598480e4
+run_name: DGS5_market_macro_nlp_CatBoost
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798107694227
+status: 3
+tags: []
+user_id: voltsy
