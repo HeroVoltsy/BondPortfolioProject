@@ -10,7 +10,24 @@
 \usepackage{microtype}
 \usepackage{enumitem}
 \usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
 \usepackage{xcolor}
+
+% Figure paths are relative to the project root (the directory containing outputs/).
+% Missing files are shown as placeholders until the outputs/ directory is present.
+\newcommand{\polarisgraphic}[2]{%
+  \IfFileExists{#1}{\includegraphics[width=#2]{#1}}{%
+    \fbox{\parbox[c][3.0cm][c]{0.88\linewidth}{\centering\small Figure file not found:\\
+    \texttt{\detokenize{#1}}}}}%
+}
+\newcommand{\maturitypanel}[2]{%
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \polarisgraphic{#1}{\linewidth}
+    \caption{#2}
+  \end{subfigure}%
+}
 
 \title{\textbf{POLARIS 2.0: Policy-Oriented Language Analysis and Regime-Informed Securities Modelling}\\
 \large Forecasting U.S. Treasury Yield Changes with Market, Macroeconomic, and FOMC Communication Features}
@@ -70,7 +87,7 @@ The supervised model families are LightGBM, XGBoost, and CatBoost. They are eval
 \]
 Mean absolute error (MAE) and directional accuracy are complementary diagnostics. A training-mean forecast and a zero-change forecast provide simple reference points. The training-mean benchmark is constructed from training data rather than validation outcomes.
 
-Feature-family ablation is used to assess incremental predictive information. A richer feature set is not assumed to be better: text features may be noisy, redundant with market variables, sparse in time, or poorly matched to the daily forecasting horizon.
+Feature-family ablation is used to assess incremental predictive information. Aggregate and configuration-level importance profiles are shown in Figures~\ref{fig:feature-family-importance}--\ref{fig:tfidf-feature-importance}. A richer feature set is not assumed to be better: text features may be noisy, redundant with market variables, sparse in time, or poorly matched to the daily forecasting horizon.
 
 \subsection{Chronological comparison and ensembles}
 The ensemble investigation evaluates prediction dependence and estimates ensemble weights using an early chronological calibration segment, with a later diagnostic segment used for evaluation. The reported calibration and diagnostic sample sizes are 865 and 372 observations, respectively. Equal-weight, inverse-RMSE, minimum-error-variance, and constrained nonnegative least-squares (NNLS) ensembles are compared. The diagnostic exercise is exploratory because the underlying model configurations had already been examined over the broader validation period; it is not equivalent to a newly sealed holdout.
@@ -78,6 +95,16 @@ The ensemble investigation evaluates prediction dependence and estimates ensembl
 Pairwise residual correlations are high, approximately 0.79--0.98, indicating substantial dependence among model errors. Ensemble improvements over the best single constituent are modest. Constrained NNLS produces the lowest displayed diagnostic RMSE for each maturity, but its gains over the training-mean benchmark are negligible in most cases. This cautions against interpreting a lower ensemble RMSE than an individual model as evidence of meaningful independent information.
 
 Paired forecast comparisons include Diebold--Mariano-style loss-differential tests with heteroskedasticity- and autocorrelation-consistent standard errors, alongside MAE bootstrap intervals and Wilcoxon signed-rank comparisons. Holm adjustment is used for families of multiple comparisons. The direction of the loss differential must be kept explicit: positive baseline-minus-candidate squared-loss differences favor the candidate.
+
+\begin{figure}[htbp]
+  \centering
+  \maturitypanel{outputs/polaris_dependence_ensemble/DGS2_correlation_matrices.png}{DGS2}
+  \maturitypanel{outputs/polaris_dependence_ensemble/DGS5_correlation_matrices.png}{DGS5}
+  \maturitypanel{outputs/polaris_dependence_ensemble/DGS10_correlation_matrices.png}{DGS10}
+  \maturitypanel{outputs/polaris_dependence_ensemble/DGS30_correlation_matrices.png}{DGS30}
+  \caption{Prediction and residual dependence diagnostics across Treasury maturities.}
+  \label{fig:ensemble-correlation-matrices}
+\end{figure}
 
 \subsection{Market-outcome regimes}
 Regime thresholds are based on the training distribution of absolute daily yield changes. The 75th, 90th, and 95th percentiles divide observations into normal, elevated, extreme, and tail categories. The thresholds, in percentage points, are:
@@ -111,17 +138,143 @@ These are simulated duration-proxy returns, not realized Treasury bond total ret
 \subsection{Forecast comparisons}
 Across the ablation study, predictive performance varies by maturity, model family, and feature configuration. No single feature family or algorithm is uniformly superior. In a separate chronological diagnostic exercise, selected configurations exhibit statistically significant improvements over the training-mean benchmark after Holm correction. Examples include LightGBM configurations for DGS2, DGS5, DGS10, and DGS30. The reported mean loss-differential improvements are small in absolute yield-change units, and statistical significance does not establish economic value.
 
-The ensemble analysis reinforces this distinction. Residual correlations are high, and ensemble gains over the strongest single model are modest. Constrained NNLS diagnostic RMSE values are 0.040175 for DGS10, 0.021110 for DGS2, 0.043098 for DGS30, and 0.034464 for DGS5. In the same exercise, the training-mean diagnostic RMSE is equal to the constrained-NNLS result for DGS10, DGS30, and DGS5, and differs by only 0.000005 for DGS2. Thus, the apparent ensemble improvement is not evidence of a large practical advantage over a simple benchmark.
+The ensemble analysis reinforces this distinction. Cross-maturity prediction and residual dependence diagnostics are shown in Figure~\ref{fig:ensemble-correlation-matrices}. Residual correlations are high, and ensemble gains over the strongest single model are modest. Constrained NNLS diagnostic RMSE values are 0.040175 for DGS10, 0.021110 for DGS2, 0.043098 for DGS30, and 0.034464 for DGS5. In the same exercise, the training-mean diagnostic RMSE is equal to the constrained-NNLS result for DGS10, DGS30, and DGS5, and differs by only 0.000005 for DGS2. Thus, the apparent ensemble improvement is not evidence of a large practical advantage over a simple benchmark.
+
+\begin{figure}[htbp]
+  \centering
+  \polarisgraphic{outputs/feature_family_ablation/plots/feature_family_importance.png}{0.88\textwidth}
+  \caption{Aggregate feature-family importance across the evaluated model configurations.}
+  \label{fig:feature-family-importance}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \maturitypanel{outputs/feature_family_ablation/plots/market_only_feature_importance.png}{Market only}
+  \maturitypanel{outputs/feature_family_ablation/plots/market_macro_feature_importance.png}{Market + macro}
+  \maturitypanel{outputs/feature_family_ablation/plots/market_nlp_feature_importance.png}{Market + NLP}
+  \maturitypanel{outputs/feature_family_ablation/plots/market_macro_nlp_feature_importance.png}{Market + macro + NLP}
+  \caption{Feature-importance profiles for representative engineered feature-family specifications.}
+  \label{fig:engineered-feature-importance}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \maturitypanel{outputs/feature_family_ablation/plots/market_tfidf_feature_importance.png}{Market + TF--IDF}
+  \maturitypanel{outputs/feature_family_ablation/plots/market_macro_tfidf_feature_importance.png}{Market + macro + TF--IDF}
+  \maturitypanel{outputs/feature_family_ablation/plots/market_macro_nlp_tfidf_feature_importance.png}{Market + macro + NLP + TF--IDF}
+  \maturitypanel{outputs/feature_family_ablation/plots/full_hybrid_tfidf_feature_importance.png}{Full hybrid TF--IDF}
+  \caption{Feature-importance profiles for TF--IDF and hybrid feature-family specifications.}
+  \label{fig:tfidf-feature-importance}
+\end{figure}
+
+% Forecast diagnostic figures: one panel per maturity, with consistent ordering.
+\begin{figure}[htbp]
+  \centering
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS2_rmse.png}{2-year (DGS2)}
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS5_rmse.png}{5-year (DGS5)}
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS10_rmse.png}{10-year (DGS10)}
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS30_rmse.png}{30-year (DGS30)}
+  \caption{Validation-period RMSE across model and feature-family configurations.}
+  \label{fig:rmse-by-maturity}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS2_mae.png}{DGS2}
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS5_mae.png}{DGS5}
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS10_mae.png}{DGS10}
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS30_mae.png}{DGS30}
+  \caption{Validation-period MAE across model and feature-family configurations.}
+  \label{fig:mae-by-maturity}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS2_r2.png}{DGS2}
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS5_r2.png}{DGS5}
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS10_r2.png}{DGS10}
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS30_r2.png}{DGS30}
+  \caption{Validation-period coefficient of determination ($R^2$) across model and feature-family configurations.}
+  \label{fig:r2-by-maturity}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS2_directional_accuracy.png}{DGS2}
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS5_directional_accuracy.png}{DGS5}
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS10_directional_accuracy.png}{DGS10}
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS30_directional_accuracy.png}{DGS30}
+  \caption{Directional accuracy across maturities and feature-family configurations.}
+  \label{fig:directional-accuracy}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS2_actual_vs_predicted.png}{DGS2}
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS5_actual_vs_predicted.png}{DGS5}
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS10_actual_vs_predicted.png}{DGS10}
+  \maturitypanel{outputs/feature_family_ablation/plots/DGS30_actual_vs_predicted.png}{DGS30}
+  \caption{Actual versus predicted yield changes for the four Treasury maturities.}
+  \label{fig:actual-vs-predicted}
+\end{figure}
 
 \subsection{Regime-conditioned results}
 The final regime-conditioned comparison evaluates 27 model--feature configurations in each of four regimes for each maturity, yielding 432 comparisons. Only 8 of 432 comparisons (1.85\%) have lower RMSE than the training-mean benchmark. No configuration beats the benchmark in the normal regime for any maturity. DGS10 has no winning configuration in any of the four regimes. DGS5 contains a small number of isolated wins in the extreme and tail regimes, while DGS2 has isolated elevated- and tail-regime wins and DGS30 has one extreme-regime win.
 
-The mean RMSE improvement (benchmark RMSE minus candidate RMSE) is negative in every maturity--regime cell. The results therefore indicate broad underperformance relative to the training-mean benchmark, not systematic extreme-event specialization. Larger absolute forecast errors in extreme regimes are expected because the realized movements are larger; this fact alone is not evidence of model bias. Tail sample sizes are small (for example, DGS10 has 24 extreme and 14 tail observations), and the 432 comparisons are highly dependent because they reuse dates and related model configurations. Win counts are descriptive and should not be treated as independent statistical tests.
+The mean RMSE improvement (benchmark RMSE minus candidate RMSE) is negative in every maturity--regime cell. Forecast-performance diagnostics across maturities are presented in Figures~\ref{fig:rmse-by-maturity}--\ref{fig:actual-vs-predicted}. The results therefore indicate broad underperformance relative to the training-mean benchmark, not systematic extreme-event specialization. Larger absolute forecast errors in extreme regimes are expected because the realized movements are larger; this fact alone is not evidence of model bias. Tail sample sizes are small (for example, DGS10 has 24 extreme and 14 tail observations), and the 432 comparisons are highly dependent because they reuse dates and related model configurations. Win counts are descriptive and should not be treated as independent statistical tests.
 
 \subsection{Financial sensitivity}
 The duration-proxy backtests show substantial heterogeneity. A DGS30 market-TF--IDF LightGBM strategy reports a positive cumulative return across the displayed cost multipliers, including approximately 2.75\% at three times the baseline cost. A DGS10 reduced-NLP XGBoost strategy declines from approximately 4.24\% at zero costs to approximately $-0.50\%$ at three times costs. Other DGS10 and DGS5 configurations become negative at lower cost multipliers. DGS2 results are generally weak, with one market-only CatBoost configuration positive before costs but negative at the baseline cost.
 
-These examples demonstrate differing transaction-cost resilience, not a general profitability result. A separate audit is warranted for annualized volatility because previously displayed volatility values were nearly invariant across strategies within a maturity. The final manuscript should report recomputed metrics only after verifying that each volatility estimate uses that strategy's own daily net-return series.
+The cumulative return and drawdown profiles are shown in Figures~\ref{fig:equity-curves} and~\ref{fig:drawdowns}; the cross-strategy risk summaries appear in Figures~\ref{fig:financial-risk-summary}--\ref{fig:historical-cvar}. These examples demonstrate differing transaction-cost resilience, not a general profitability result. A separate audit is warranted for annualized volatility because previously displayed volatility values were nearly invariant across strategies within a maturity. The final manuscript should report recomputed metrics only after verifying that each volatility estimate uses that strategy's own daily net-return series.
+
+% Financial performance plots are placed after the discussion of transaction-cost sensitivity.
+\begin{figure}[htbp]
+  \centering
+  \maturitypanel{outputs/feature_family_ablation/financial_plots/DGS2_equity_curves.png}{DGS2}
+  \maturitypanel{outputs/feature_family_ablation/financial_plots/DGS5_equity_curves.png}{DGS5}
+  \maturitypanel{outputs/feature_family_ablation/financial_plots/DGS10_equity_curves.png}{DGS10}
+  \maturitypanel{outputs/feature_family_ablation/financial_plots/DGS30_equity_curves.png}{DGS30}
+  \caption{Cumulative equity curves from the illustrative duration-proxy strategies. These are simulated proxy returns, not realized bond total returns.}
+  \label{fig:equity-curves}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \maturitypanel{outputs/feature_family_ablation/financial_plots/DGS2_drawdowns.png}{DGS2}
+  \maturitypanel{outputs/feature_family_ablation/financial_plots/DGS5_drawdowns.png}{DGS5}
+  \maturitypanel{outputs/feature_family_ablation/financial_plots/DGS10_drawdowns.png}{DGS10}
+  \maturitypanel{outputs/feature_family_ablation/financial_plots/DGS30_drawdowns.png}{DGS30}
+  \caption{Drawdown profiles for the illustrative duration-proxy strategies.}
+  \label{fig:drawdowns}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \maturitypanel{outputs/feature_family_ablation/financial_plots/annualized_return_comparison.png}{Annualized return}
+  \maturitypanel{outputs/feature_family_ablation/financial_plots/annualized_volatility_comparison.png}{Annualized volatility}
+  \maturitypanel{outputs/feature_family_ablation/financial_plots/max_drawdown_comparison.png}{Maximum drawdown}
+  \maturitypanel{outputs/feature_family_ablation/financial_plots/average_turnover_comparison.png}{Average turnover}
+  \caption{Cross-strategy financial performance and risk diagnostics.}
+  \label{fig:financial-risk-summary}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \maturitypanel{outputs/feature_family_ablation/financial_plots/sharpe_ratio_comparison.png}{Sharpe ratio}
+  \maturitypanel{outputs/feature_family_ablation/financial_plots/sortino_ratio_comparison.png}{Sortino ratio}
+  \maturitypanel{outputs/feature_family_ablation/financial_plots/calmar_ratio_comparison.png}{Calmar ratio}
+  \maturitypanel{outputs/feature_family_ablation/financial_plots/historical_var_95_comparison.png}{Historical VaR (95\%)}
+  \caption{Risk-adjusted performance and downside-risk comparisons across strategies.}
+  \label{fig:risk-adjusted-metrics}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \polarisgraphic{outputs/feature_family_ablation/financial_plots/historical_cvar_95_comparison.png}{0.82\textwidth}
+  \caption{Historical conditional value-at-risk (95\%) across strategy configurations.}
+  \label{fig:historical-cvar}
+\end{figure}
 
 \section{Discussion}
 Three implications follow. First, FOMC communication features are worth testing, but the evidence does not establish a stable, universal incremental contribution over market and macroeconomic predictors. Text-derived representations may help in selected maturity/model combinations, while other configurations fail to outperform simple benchmarks.
