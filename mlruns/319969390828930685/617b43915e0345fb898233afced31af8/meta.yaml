@@ -1,0 +1,14 @@
+artifact_uri: file:///home/voltsy/Projects/BondYELProject/mlruns/319969390828930685/617b43915e0345fb898233afced31af8/artifacts
+end_time: 1798391369011
+entry_point_name: ''
+experiment_id: '319969390828930685'
+lifecycle_stage: active
+run_id: 617b43915e0345fb898233afced31af8
+run_name: DGS10_market_only_CatBoost
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798391361726
+status: 3
+tags: []
+user_id: voltsy

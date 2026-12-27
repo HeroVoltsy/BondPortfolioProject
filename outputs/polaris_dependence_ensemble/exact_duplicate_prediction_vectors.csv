@@ -1,0 +1,13 @@
+maturity,representative,duplicate,n_identical_dates
+DGS10,full_hybrid_tfidf | CatBoost,market_macro_nlp_tfidf | CatBoost,1237
+DGS10,full_hybrid_tfidf | LightGBM,market_macro_nlp_tfidf | LightGBM,1237
+DGS10,full_hybrid_tfidf | XGBoost,market_macro_nlp_tfidf | XGBoost,1237
+DGS2,full_hybrid_tfidf | CatBoost,market_macro_nlp_tfidf | CatBoost,1237
+DGS2,full_hybrid_tfidf | LightGBM,market_macro_nlp_tfidf | LightGBM,1237
+DGS2,full_hybrid_tfidf | XGBoost,market_macro_nlp_tfidf | XGBoost,1237
+DGS30,full_hybrid_tfidf | CatBoost,market_macro_nlp_tfidf | CatBoost,1237
+DGS30,full_hybrid_tfidf | LightGBM,market_macro_nlp_tfidf | LightGBM,1237
+DGS30,full_hybrid_tfidf | XGBoost,market_macro_nlp_tfidf | XGBoost,1237
+DGS5,full_hybrid_tfidf | CatBoost,market_macro_nlp_tfidf | CatBoost,1237
+DGS5,full_hybrid_tfidf | LightGBM,market_macro_nlp_tfidf | LightGBM,1237
+DGS5,full_hybrid_tfidf | XGBoost,market_macro_nlp_tfidf | XGBoost,1237

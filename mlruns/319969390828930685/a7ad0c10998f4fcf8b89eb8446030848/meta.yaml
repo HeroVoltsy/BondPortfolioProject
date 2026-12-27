@@ -1,0 +1,14 @@
+artifact_uri: file:///home/voltsy/Projects/BondYELProject/mlruns/319969390828930685/a7ad0c10998f4fcf8b89eb8446030848/artifacts
+end_time: 1798391326098
+entry_point_name: ''
+experiment_id: '319969390828930685'
+lifecycle_stage: active
+run_id: a7ad0c10998f4fcf8b89eb8446030848
+run_name: DGS5_full_hybrid_tfidf_XGBoost
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798391315554
+status: 3
+tags: []
+user_id: voltsy

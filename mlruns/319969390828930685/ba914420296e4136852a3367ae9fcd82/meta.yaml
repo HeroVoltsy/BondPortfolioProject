@@ -1,0 +1,14 @@
+artifact_uri: file:///home/voltsy/Projects/BondYELProject/mlruns/319969390828930685/ba914420296e4136852a3367ae9fcd82/artifacts
+end_time: 1798391335805
+entry_point_name: ''
+experiment_id: '319969390828930685'
+lifecycle_stage: active
+run_id: ba914420296e4136852a3367ae9fcd82
+run_name: DGS5_full_hybrid_tfidf_CatBoost
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798391326104
+status: 3
+tags: []
+user_id: voltsy

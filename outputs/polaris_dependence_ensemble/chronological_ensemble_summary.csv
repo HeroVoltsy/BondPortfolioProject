@@ -1,0 +1,17 @@
+maturity,ensemble,n_calibration,n_diagnostic,diagnostic_rmse,best_calibration_constituent,best_constituent_diagnostic_rmse,equal_weight_sum_check
+DGS10,equal,865,372,0.04181322507590012,baseline | training_mean,0.0401748597817321,1.0
+DGS10,inverse_rmse,865,372,0.0417673671177021,baseline | training_mean,0.0401748597817321,0.9999999999999999
+DGS10,minimum_error_variance,865,372,0.04125010130909333,baseline | training_mean,0.0401748597817321,1.0
+DGS10,constrained_nnls,865,372,0.0401748597817321,baseline | training_mean,0.0401748597817321,1.0
+DGS2,equal,865,372,0.02229816879307477,baseline | training_mean,0.021115047489655096,1.0
+DGS2,inverse_rmse,865,372,0.02224901959330297,baseline | training_mean,0.021115047489655096,1.0
+DGS2,minimum_error_variance,865,372,0.022394410734726065,baseline | training_mean,0.021115047489655096,1.0
+DGS2,constrained_nnls,865,372,0.021109731105199533,baseline | training_mean,0.021115047489655096,0.9999999999999999
+DGS30,equal,865,372,0.04523449358648957,baseline | training_mean,0.04309814476901241,1.0
+DGS30,inverse_rmse,865,372,0.0452193640486258,baseline | training_mean,0.04309814476901241,0.9999999999999999
+DGS30,minimum_error_variance,865,372,0.044689112067806756,baseline | training_mean,0.04309814476901241,1.0
+DGS30,constrained_nnls,865,372,0.04309814476901241,baseline | training_mean,0.04309814476901241,0.9999999999999998
+DGS5,equal,865,372,0.0355103432431594,baseline | training_mean,0.034463850345966315,1.0
+DGS5,inverse_rmse,865,372,0.03548725549311323,baseline | training_mean,0.034463850345966315,1.0
+DGS5,minimum_error_variance,865,372,0.03519468767275442,baseline | training_mean,0.034463850345966315,1.0
+DGS5,constrained_nnls,865,372,0.034463850345966315,baseline | training_mean,0.034463850345966315,1.0

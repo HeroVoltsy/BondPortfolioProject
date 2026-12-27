@@ -1,0 +1,14 @@
+artifact_uri: file:///home/voltsy/Projects/BondYELProject/mlruns/319969390828930685/fd8a01653b0e4245a5d4ca51274212b5/artifacts
+end_time: 1798391419862
+entry_point_name: ''
+experiment_id: '319969390828930685'
+lifecycle_stage: active
+run_id: fd8a01653b0e4245a5d4ca51274212b5
+run_name: DGS10_market_nlp_LightGBM
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798391402584
+status: 3
+tags: []
+user_id: voltsy

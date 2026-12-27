@@ -1,0 +1,10 @@
+ablation,uses_tfidf,n_features,n_market,n_macro,n_nlp,n_flagged_remaining
+market_only,False,9,9,0,0,1
+market_macro,False,11,9,2,0,1
+market_nlp,False,88,9,0,79,44
+market_macro_nlp,False,90,9,2,79,44
+reduced_nlp,False,46,8,2,36,0
+market_tfidf,True,9,9,0,0,1
+market_macro_tfidf,True,11,9,2,0,1
+market_macro_nlp_tfidf,True,90,9,2,79,44
+full_hybrid_tfidf,True,90,9,2,79,44

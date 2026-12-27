@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{xcolor}
+
+\title{\textbf{POLARIS 2.0: Policy-Oriented Language Analysis and Regime-Informed Securities Modelling}\\
+\large Forecasting U.S. Treasury Yield Changes with Market, Macroeconomic, and FOMC Communication Features}
+\author{Jorge Creiann Jarme}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This study examines whether the semantic content of Federal Open Market Committee (FOMC) communications adds useful information to forecasts of daily U.S. Treasury constant-maturity yield changes beyond market and macroeconomic predictors. POLARIS 2.0 combines a historical panel of Treasury yields with engineered communication features and text-derived representations, and evaluates LightGBM, XGBoost, and CatBoost across four maturities (2, 5, 10, and 30 years) and multiple feature-family ablations. Forecast evaluation emphasizes root mean squared error (RMSE), with comparisons against training-mean and zero-change benchmarks. Additional analyses examine forecast dependence, ensemble construction, prediction perturbation, market-outcome regimes, and illustrative duration-based strategy returns.
+
+The results distinguish statistical forecast performance from economic usefulness. Some model configurations show statistically significant improvements over a training-mean benchmark in a separate chronological diagnostic exercise, but gains are not uniform across maturities or specifications. In the validation-period regime analysis, only 8 of 432 model--feature--regime comparisons outperform the training-mean benchmark on RMSE. No evaluated configuration beats that benchmark in the normal regime for any maturity. These findings do not support the hypothesis that the models systematically specialize in extreme yield movements. Financial backtests are heterogeneous and sensitive to maturity, feature configuration, and transaction costs. Because constant-maturity yield changes are not traded bond total returns, the strategy results are interpreted as duration-proxy simulations rather than realized portfolio performance. The study concludes that FOMC-language features are a plausible information source, but their incremental forecasting and economic value remains conditional and not yet established on an untouched final holdout.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Treasury yields; FOMC communication; financial NLP; machine learning; yield curve; forecast evaluation; regime dependence; duration proxy
+
+\section{Introduction}
+Treasury yields aggregate expectations about the future path of monetary policy, inflation, economic activity, and compensation for interest-rate risk. FOMC statements are therefore potentially informative inputs to yield forecasting: they communicate policy decisions and the Federal Reserve's assessment of economic conditions. Their language may contain information not fully represented by contemporaneous market prices or conventional macroeconomic variables.
+
+POLARIS 2.0 asks whether FOMC communication features improve forecasts of daily changes in U.S. Treasury constant-maturity yields beyond market and macroeconomic information. The project treats this as a predictive question, not a causal one. A statistical association between a text feature and a forecast does not establish that the language caused a yield movement; communication may be endogenous to the same economic information that moves markets.
+
+The analysis is organized around three related questions:
+\begin{enumerate}[leftmargin=*]
+\item Do engineered FOMC communication features and text-derived representations improve out-of-sample yield-change forecasts relative to simpler market and macroeconomic feature sets?
+\item Are forecast errors and relative model performance conditional on the magnitude of realized yield changes?
+\item Do improvements in statistical forecast metrics translate into robust, cost-resilient returns under an illustrative duration-based trading rule?
+\end{enumerate}
+
+The contribution is an integrated empirical workflow linking communication-feature ablation, model comparison, chronological inference, regime-conditioned evaluation, and financial sensitivity analysis. The central finding is deliberately qualified: predictive gains appear in selected comparisons, but they do not generalize uniformly across maturities, market regimes, or economic performance measures.
+
+\section{Data and Feature Construction}
+\subsection{Treasury yield panel}
+The study uses daily U.S. Treasury constant-maturity yields for the 2-year (DGS2), 5-year (DGS5), 10-year (DGS10), and 30-year (DGS30) maturities. The broader historical panel begins on 3 January 1994. The modeling target is the first difference of each yield series:
+\[
+\Delta y_{m,t}=y_{m,t}-y_{m,t-1},
+\]
+where $m$ indexes maturity. Yield changes are expressed in percentage points as represented in the source series. The forecasting task is one-step-ahead prediction of the next available trading-day change.
+
+The historical modeling panel also includes yield-curve variables and macroeconomic and market predictors. Exact feature availability is governed by the information date: features must be observable at the forecast origin and must not incorporate information released after that origin.
+
+\subsection{FOMC communication data}
+The communication corpus was reconciled into a canonical registry to reduce duplication and distinguish canonical communications from source copies. The registry contains 319 canonical communications: 313 FOMC statements, four liquidity announcements, one administrative communication, and one supplementary communication. Of these, 241 canonical source records are attributed to official sources and 78 to GitHub sources. The broader corpus contains 334 original unique documents before canonical reconciliation. The date-level panel includes communication features aligned to communication dates; the modeling panel contains 238 dates with text coverage.
+
+Communication features are organized into document-, date-, and event-level representations. The feature engineering pipeline produces engineered numeric language and communication variables, role counts, event features, and TF--IDF-derived representations. The model comparison includes feature-family ablations designed to isolate market-only, market-plus-macro, engineered-NLP, and text-vectorization contributions. The ablation labels include \texttt{market\_only}, \texttt{market\_macro}, \texttt{market\_nlp}, \texttt{market\_macro\_nlp}, \texttt{reduced\_nlp}, \texttt{market\_tfidf}, \texttt{market\_macro\_tfidf}, \texttt{market\_macro\_nlp\_tfidf}, and \texttt{full\_hybrid\_tfidf}. The latter two labels produced identical displayed counts and metrics in one reported comparison; they should not be interpreted as distinct experimental treatments until their exact feature sets are verified.
+
+\subsection{Temporal alignment and leakage control}
+The forecast date denotes the information/forecast origin, while the realized target is the next available trading-day yield change. This distinction was explicitly checked by aligning each prediction to the subsequent market-panel observation. Across 143,492 prediction rows, the maximum absolute discrepancy between the prediction file's realized target and the corresponding next-day panel change was below $10^{-16}$, consistent with floating-point precision.
+
+Training-derived regime thresholds are estimated only from the training sample ending 30 December 2016. For each maturity, the training sample contains 5,754 usable absolute daily yield changes. The validation prediction file covers 25 January 2017 through 3 January 2022. This file is a previously used validation set, not an untouched final holdout.
+
+\section{Modeling and Evaluation}
+\subsection{Model families and feature ablations}
+The supervised model families are LightGBM, XGBoost, and CatBoost. They are evaluated across the feature configurations described above and separately for each Treasury maturity. The primary forecast metric is RMSE:
+\[
+\operatorname{RMSE}=\sqrt{\frac{1}{T}\sum_{t=1}^{T}(y_t-\hat y_t)^2}.
+\]
+Mean absolute error (MAE) and directional accuracy are complementary diagnostics. A training-mean forecast and a zero-change forecast provide simple reference points. The training-mean benchmark is constructed from training data rather than validation outcomes.
+
+Feature-family ablation is used to assess incremental predictive information. A richer feature set is not assumed to be better: text features may be noisy, redundant with market variables, sparse in time, or poorly matched to the daily forecasting horizon.
+
+\subsection{Chronological comparison and ensembles}
+The ensemble investigation evaluates prediction dependence and estimates ensemble weights using an early chronological calibration segment, with a later diagnostic segment used for evaluation. The reported calibration and diagnostic sample sizes are 865 and 372 observations, respectively. Equal-weight, inverse-RMSE, minimum-error-variance, and constrained nonnegative least-squares (NNLS) ensembles are compared. The diagnostic exercise is exploratory because the underlying model configurations had already been examined over the broader validation period; it is not equivalent to a newly sealed holdout.
+
+Pairwise residual correlations are high, approximately 0.79--0.98, indicating substantial dependence among model errors. Ensemble improvements over the best single constituent are modest. Constrained NNLS produces the lowest displayed diagnostic RMSE for each maturity, but its gains over the training-mean benchmark are negligible in most cases. This cautions against interpreting a lower ensemble RMSE than an individual model as evidence of meaningful independent information.
+
+Paired forecast comparisons include Diebold--Mariano-style loss-differential tests with heteroskedasticity- and autocorrelation-consistent standard errors, alongside MAE bootstrap intervals and Wilcoxon signed-rank comparisons. Holm adjustment is used for families of multiple comparisons. The direction of the loss differential must be kept explicit: positive baseline-minus-candidate squared-loss differences favor the candidate.
+
+\subsection{Market-outcome regimes}
+Regime thresholds are based on the training distribution of absolute daily yield changes. The 75th, 90th, and 95th percentiles divide observations into normal, elevated, extreme, and tail categories. The thresholds, in percentage points, are:
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Maturity & Q75 & Q90 & Q95 & Training maximum\\
+\midrule
+DGS2 & 0.05 & 0.09 & 0.12 & 0.54\\
+DGS5 & 0.06 & 0.10 & 0.13 & 0.46\\
+DGS10 & 0.06 & 0.10 & 0.12 & 0.51\\
+DGS30 & 0.06 & 0.09 & 0.11 & 0.33\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These labels describe realized market outcomes and are used retrospectively to condition evaluation. They are not information available to a forecaster at the forecast origin, and they are not official monetary-policy regimes. Regime-conditioned RMSE is interpreted relative to the training-mean benchmark on the same dates.
+
+\subsection{Illustrative duration-based financial evaluation}
+The project evaluates strategy returns using yield-change forecasts and maturity-specific duration multipliers. The first-order approximation is
+\[
+R_t^{\mathrm{proxy}}\approx -D_m\Delta y_{m,t},
+\]
+where $D_m$ is an assumed duration proxy. Transaction-cost sensitivity is evaluated at multipliers of 0, 0.5, 1, 1.5, 2, and 3 relative to a baseline assumed cost rate of one basis point per unit turnover. Financial metrics include cumulative return, annualized volatility, maximum drawdown, turnover, and Sortino ratio.
+
+These are simulated duration-proxy returns, not realized Treasury bond total returns. Constant-maturity yield changes do not provide executable bond prices and omit carry, coupon income, convexity, roll-down, financing, bid--ask spreads, and other implementation effects. Results are therefore illustrative and should not be described as deployable portfolio performance.
+
+\section{Results}
+\subsection{Forecast comparisons}
+Across the ablation study, predictive performance varies by maturity, model family, and feature configuration. No single feature family or algorithm is uniformly superior. In a separate chronological diagnostic exercise, selected configurations exhibit statistically significant improvements over the training-mean benchmark after Holm correction. Examples include LightGBM configurations for DGS2, DGS5, DGS10, and DGS30. The reported mean loss-differential improvements are small in absolute yield-change units, and statistical significance does not establish economic value.
+
+The ensemble analysis reinforces this distinction. Residual correlations are high, and ensemble gains over the strongest single model are modest. Constrained NNLS diagnostic RMSE values are 0.040175 for DGS10, 0.021110 for DGS2, 0.043098 for DGS30, and 0.034464 for DGS5. In the same exercise, the training-mean diagnostic RMSE is equal to the constrained-NNLS result for DGS10, DGS30, and DGS5, and differs by only 0.000005 for DGS2. Thus, the apparent ensemble improvement is not evidence of a large practical advantage over a simple benchmark.
+
+\subsection{Regime-conditioned results}
+The final regime-conditioned comparison evaluates 27 model--feature configurations in each of four regimes for each maturity, yielding 432 comparisons. Only 8 of 432 comparisons (1.85\%) have lower RMSE than the training-mean benchmark. No configuration beats the benchmark in the normal regime for any maturity. DGS10 has no winning configuration in any of the four regimes. DGS5 contains a small number of isolated wins in the extreme and tail regimes, while DGS2 has isolated elevated- and tail-regime wins and DGS30 has one extreme-regime win.
+
+The mean RMSE improvement (benchmark RMSE minus candidate RMSE) is negative in every maturity--regime cell. The results therefore indicate broad underperformance relative to the training-mean benchmark, not systematic extreme-event specialization. Larger absolute forecast errors in extreme regimes are expected because the realized movements are larger; this fact alone is not evidence of model bias. Tail sample sizes are small (for example, DGS10 has 24 extreme and 14 tail observations), and the 432 comparisons are highly dependent because they reuse dates and related model configurations. Win counts are descriptive and should not be treated as independent statistical tests.
+
+\subsection{Financial sensitivity}
+The duration-proxy backtests show substantial heterogeneity. A DGS30 market-TF--IDF LightGBM strategy reports a positive cumulative return across the displayed cost multipliers, including approximately 2.75\% at three times the baseline cost. A DGS10 reduced-NLP XGBoost strategy declines from approximately 4.24\% at zero costs to approximately $-0.50\%$ at three times costs. Other DGS10 and DGS5 configurations become negative at lower cost multipliers. DGS2 results are generally weak, with one market-only CatBoost configuration positive before costs but negative at the baseline cost.
+
+These examples demonstrate differing transaction-cost resilience, not a general profitability result. A separate audit is warranted for annualized volatility because previously displayed volatility values were nearly invariant across strategies within a maturity. The final manuscript should report recomputed metrics only after verifying that each volatility estimate uses that strategy's own daily net-return series.
+
+\section{Discussion}
+Three implications follow. First, FOMC communication features are worth testing, but the evidence does not establish a stable, universal incremental contribution over market and macroeconomic predictors. Text-derived representations may help in selected maturity/model combinations, while other configurations fail to outperform simple benchmarks.
+
+Second, the regime analysis does not support the proposed narrative that the models are especially effective during extreme market events. The current validation evidence is more consistent with broad underperformance relative to the training-mean forecast. A few tail-regime wins are too sparse and inconsistent to justify a specialization claim. A stronger test would use paired date-level loss differentials, serial-dependence-aware uncertainty, a pre-specified candidate family, and a genuinely untouched chronological holdout.
+
+Third, predictive skill and economic utility are distinct. Even statistically significant forecast improvements may be too small, unstable, or costly to support a profitable trading rule. Duration-proxy returns are additionally limited by the absence of executable bond-price data and full fixed-income cash-flow mechanics.
+
+\section{Limitations}
+The current prediction period has been used during model development and is not an untouched final holdout. The chronological calibration/diagnostic split reduces direct weight-fitting leakage within the ensemble exercise but does not erase prior exposure to the broader validation outcomes. The manuscript therefore treats these results as exploratory validation evidence.
+
+The study also faces sparse communication dates relative to daily market observations, possible redundancy among text features, and the difficulty of aligning communication timing with market information sets. The exact feature-level definitions and fitted preprocessing artifacts should be archived with the final code release. Realized-change regimes are retrospective evaluation labels, not ex-ante volatility states or official policy regimes. Regime-specific tail counts are small. Finally, duration-proxy backtests omit important components of bond total returns and trading frictions.
+
+\section{Conclusion}
+POLARIS 2.0 investigates whether FOMC communication features add predictive information to daily Treasury yield-change forecasts across four maturities. The results show that selected model configurations can outperform simple benchmarks in some chronological comparisons, but the gains are not uniform and ensemble improvements are modest. In the final regime analysis, only 8 of 432 candidate comparisons beat the training-mean benchmark, with no wins in normal conditions and no systematic advantage in extreme or tail regimes. Financial results are heterogeneous and sensitive to costs, while the duration-based return construction remains an approximation.
+
+The most defensible conclusion is that statistical forecast skill does not consistently translate into robust economic utility. A future confirmatory study should freeze its feature set and model-selection protocol before evaluating a later untouched holdout, use date-level paired inference with serial-dependence-aware uncertainty, test ex-ante volatility states separately from realized shock regimes, and evaluate actual bond total returns with executable pricing and realistic transaction costs.
+
+\bibliographystyle{apalike}
+\begin{thebibliography}{}
+
+\bibitem[Diebold and Mariano(1995)]{dieboldmariano1995}
+Diebold, F.~X. and Mariano, R.~S. (1995).
+Comparing predictive accuracy.
+\textit{Journal of Business \& Economic Statistics}, 13(3), 253--263.
+
+\bibitem[Newey and West(1987)]{neweywest1987}
+Newey, W.~K. and West, K.~D. (1987).
+A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix.
+\textit{Econometrica}, 55(3), 703--708.
+
+\bibitem[U.S. Board of Governors(2026)]{fred}
+Board of Governors of the Federal Reserve System (2026).
+Selected interest rates: Treasury constant maturity rates (DGS2, DGS5, DGS10, DGS30).
+Federal Reserve Economic Data (FRED), Federal Reserve Bank of St. Louis.
+
+\bibitem[U.S. Board of Governors(2026)]{fomc}
+Board of Governors of the Federal Reserve System (2026).
+Federal Open Market Committee statements and related communications.
+Federal Reserve.
+
+\end{thebibliography}
+
+\end{document}

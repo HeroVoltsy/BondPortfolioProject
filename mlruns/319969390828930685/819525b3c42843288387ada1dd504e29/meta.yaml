@@ -1,0 +1,14 @@
+artifact_uri: file:///home/voltsy/Projects/BondYELProject/mlruns/319969390828930685/819525b3c42843288387ada1dd504e29/artifacts
+end_time: 1798391488473
+entry_point_name: ''
+experiment_id: '319969390828930685'
+lifecycle_stage: active
+run_id: 819525b3c42843288387ada1dd504e29
+run_name: DGS10_reduced_nlp_LightGBM
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798391471439
+status: 3
+tags: []
+user_id: voltsy
